@@ -1,1 +1,2 @@
-Welcome to the Note-for-React wiki!
+## 学习资源
+1.  [React 小书](http://huziketang.mangojuice.top/books/react/)
