@@ -1,4 +1,6 @@
-## 学习资源
-1.  [React 小书](http://huziketang.mangojuice.top/books/react/)
+## 1. 学习资源
+* [React 小书](http://huziketang.mangojuice.top/books/react/)
 
-## 记录碰到的问题
+***
+
+## 2. 记录碰到的问题
