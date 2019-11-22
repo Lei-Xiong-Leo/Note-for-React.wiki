@@ -1,0 +1,64 @@
+# A. redux thinking 
+### 1. 为了方便父组件给所有的子组件共享state数据
+### 2. 为了防止数据混乱，规范数据修改模式，`dispatch`+`action`,只能用`dispatch`方式来修改共享的数据，严格匹配`action.type`
+### 3. `getState()`+`dispatch()` => `store`
+### 4. 为了能够在state数据变化后，自动通知各个子组件，引入订阅者模式，`listerners` => `store.subscribe()`
+### 5. 为了提高性能，判断state是否发生变化时，引入共享结构的对象，避免没有修改过的数据被重新渲染
+### 6. `pure function`: 
+  + `state` + `stateChanger` => `reducer`(aReducer，bReducer...)
+  + 其功能为`初始化state`，并`根据state和action计算`具有`共享结构的new state`
+
+```
+// 定一个 reducer 函数
+function reducer (state, action) {
+  /* 初始化 state 和 switch case */
+}
+
+// 生成 store 对象
+const store = createStore(reducer)
+
+// 监听数据变化重新渲染页面，调用store中的subscribe方法
+store.subscribe(() => renderApp(store.getState()))
+
+// 首次渲染页面-调用stroe中的getState方法
+renderApp(store.getState()) 
+
+// 调用store中的 dispatch方法了，页面自动更新
+store.dispatch(...)
+```
+
+# B. context in React
+## 1. define a context to share with childComponents from ancestor component
+## 2. child get context by `this.context`
+## 3. `static childContextTypes` && `static contextTypes` is compulsory 
+
+```
+// ancestor component
+class Index extends Component {
+  //assure context is strict at the ancestor side-compulsory
+  static childContextTypes = {
+    themeColor: PropTypes.string
+  }
+  
+  //define contenxt from state
+  getChildContext () {
+    return { themeColor: this.state.themeColor }
+  }
+}
+
+//child component
+class Title extends Component {
+  //assure context is strict at the child side-compulsory
+  static contextTypes = {
+    themeTypes: PropTypes.string
+  }
+  
+  render() {
+    return (
+    <h1 style={{color: this.context.themeColor }}>
+    Hello
+    </h1>
+  }
+}
+
+```
