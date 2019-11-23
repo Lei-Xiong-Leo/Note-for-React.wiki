@@ -26,7 +26,8 @@ render() {
 # From child to father
 1. `props` approach
 ```
-//in child side, bind event, create a function to call father's function to handle event
+//in child side, bind a onClickevent
+//then, create a function to call father's function to handle event
 ...
 onClick={this.handleClick.bind(this)}
 
@@ -36,8 +37,17 @@ handleClick () {
 ...
 
 
-//handle event in father side, define correct function, and assign this function as props to child
+//in father side, create a correct function to response click event
+//and assign this function as props to child with `bind(this)`
 ...
+deleteItem(index) {
+    let newData=this.state.data
+    newData.splice(index, 1)
+    this.setState({
+        data: newData
+    })
+}
+
 render() {
     return (
         <child 
