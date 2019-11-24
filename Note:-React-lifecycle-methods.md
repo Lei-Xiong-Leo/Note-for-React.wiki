@@ -12,6 +12,7 @@
 + shouldComponentUpdate(nextProps, nextState): must return a boolean value, could be benefit for optimize performance
 ```
 ...
+// a usual necessary performance optimization
 shouldComponentUpdate(nextProps, nextState) {
     if (nextProps.content !== this.props.content) {
         return true;
