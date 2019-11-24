@@ -14,7 +14,7 @@ function createStore (reducer) {
 }
 ...
 
-//the arrow function is the argument of subscribe function
+//the whole arrow function is the argument of subscribe function
 store.subscribe(() => { 
     const newState = store.getState()
     renderApp(newState, oldState)
