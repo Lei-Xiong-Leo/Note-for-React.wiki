@@ -9,7 +9,18 @@
 ## 3. Updation
 ### 3.1 `props`
 + componentWillReceiveProps(): 第一次挂载时不执行，只有存在于DOM中时，才会被执行
-+ shouldComponentUpdate(): must return a boolean value, could be benefit for optimize performance
++ shouldComponentUpdate(nextProps, nextState): must return a boolean value, could be benefit for optimize performance
+```
+...
+shouldComponentUpdate(nextProps, nextState) {
+    if (nextProps.content !== this.props.content) {
+        return true;
+    } else {
+        return false;
+    }
+}
+...
+```
 + componentWillUpdate()
 + render()
 + componentDidUpdate()
