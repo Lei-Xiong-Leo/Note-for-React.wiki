@@ -9,13 +9,13 @@
 ## 3. Updation
 ### 3.1 `props`
 + componentWillReceiveProps()
-+ shouldComponentUpdate()
++ shouldComponentUpdate(): must return a boolean value
 + componentWillUpdate()
 + render()
 + componentDidUpdate()
 
 ### 3.2 `state`
-+ shouldComponentUpdate()
++ shouldComponentUpdate(): must return a boolean value
 + componentWillUpdate()
 + render()
 + componentDidUpdate()
