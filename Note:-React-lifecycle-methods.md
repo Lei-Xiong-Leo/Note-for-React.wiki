@@ -4,7 +4,7 @@
 ## 2. Mounting
 + componentWillMount()
 + render()
-+ componentDidMount()
++ componentDidMount(): usual call `axios` at this phase
 
 ## 3. Updation
 ### 3.1 `props` update
