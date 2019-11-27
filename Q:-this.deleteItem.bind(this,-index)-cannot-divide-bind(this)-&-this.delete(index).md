@@ -10,7 +10,8 @@ render() {
           <ul key={item+index} 
               onClick= {this.deleteItem(index)}
 // 这里报错，错误信息为: 'Cannot update during an existing state transition (such as within `render`). Render methods should be a pure function of props and state. '
-              //onClick= {this.deleteItem.bind(this.index)}
+              //option1: onClick= {this.deleteItem.bind(this.index)}
+              //option2: onClick= {() => this.deleteItem(index)}
           >
               <li>
                   {item}
