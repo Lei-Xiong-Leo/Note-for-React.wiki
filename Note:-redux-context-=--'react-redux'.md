@@ -62,3 +62,23 @@ class Title extends Component {
 }
 
 ```
+
+# C. redux-thunk-middleware
+## 需要配置，createStore函数只支持两个参数，所以配置时，如果跟dev-tools的配置冲突，需要采用compose方法
+```
+import { createStore , applyMiddleware ,compose } from 'redux'  //  引入createStore方法
+import reducer from './reducer'    
+import thunk from 'redux-thunk'
+
+const composeEnhancers =   window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ ?
+    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__({}):compose
+
+const enhancer = composeEnhancers(applyMiddleware(thunk))
+
+const store = createStore( reducer, enhancer) // 创建数据存储仓库
+export default store   //暴露出去
+```
+## thunk 可以使得action被定义为函数，在createActions.js中去定义，例如axios等等
+
+# D. redux-saga-middleware
+## 
