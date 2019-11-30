@@ -99,3 +99,9 @@ sagaMiddleware.run(mySagas)
 
 export default store
 ```
+## 新建`sagas.js`文件作为独立的业务逻辑文件
+
+# E. React-Redux
+## `Provider` 
+## `connect(mapStateToProps,mapDispatchToProps)(UIComponent)`: 
++ connect的作用是把UI组件（无状态组件）和业务逻辑代码的分开，然后通过connect再链接到一起
