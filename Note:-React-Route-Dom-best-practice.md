@@ -12,6 +12,7 @@
     |--index.js
     |--video.js // 二级目录组件
     |--workplace.js 
-|--index.js//入口文件
-|--appRouter.js // 一级目录组件 
+|--appRouter.js // 一级目录组件
+|--index.js//入口文件 
 ```
+## 一级
