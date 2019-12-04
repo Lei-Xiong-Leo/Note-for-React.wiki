@@ -15,7 +15,7 @@
 |--appRouter.js // 一级目录组件
 |--index.js//入口文件 
 ```
-## 一级目录组件: appRouter.js
+## 一级目录组件: appRouter.js //动态配置-体现`data-driven` 思想
 ```
 function AppRouter() {
     let routeConfig =[
