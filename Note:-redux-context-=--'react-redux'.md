@@ -25,6 +25,23 @@ renderApp(store.getState())
 
 // 调用store中的 dispatch方法了，页面自动更新
 store.dispatch(...)
+
+//An instant of redux
+1.define a reducer and relative action
+2.create a store
+3.define a function to define an specific action to toggle the reducer and dispatch this action
+4.define a function to toggle the subscribe
+...
+constructor() {
+    super()
+    this.storeChange=this.storeChange.bind(this)
+    store.subscribe(this.storeChange)
+}
+storeChange() {
+    this.setState(store.getStore())
+}
+...
+
 ```
 
 # B. context in React
